@@ -1,0 +1,13 @@
+{
+  "name": "bonfires",
+  "description": "Bonfires for Claude Code: every prompt goes to the group's memory and the house tools come through one key.",
+  "owner": { "name": "Bonfires" },
+  "plugins": [
+    {
+      "name": "bonfires",
+      "source": "./plugins/bonfires",
+      "description": "One key: every prompt goes to the group's memory, and the office board, memory and notes are tools in Claude Code.",
+      "version": "0.1.0"
+    }
+  ]
+}

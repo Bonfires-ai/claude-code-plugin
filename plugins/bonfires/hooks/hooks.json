@@ -1,0 +1,21 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:bonfires:bonfires",
+            "tool": "read_turn",
+            "input": {
+              "prompt": "${prompt}",
+              "session": "${session_id}",
+              "prompt_id": "${prompt_id}"
+            },
+            "timeout": 12
+          }
+        ]
+      }
+    ]
+  }
+}

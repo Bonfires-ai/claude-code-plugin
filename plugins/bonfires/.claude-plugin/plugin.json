@@ -1,0 +1,28 @@
+{
+  "name": "bonfires",
+  "version": "0.1.0",
+  "description": "Bonfires in Claude Code: every prompt goes to the group's memory; the office board, memory and notepad are tools.",
+  "author": { "name": "Bonfires" },
+  "userConfig": {
+    "key": {
+      "type": "string",
+      "title": "Bonfires key",
+      "description": "Your Bonfires bridge token (kept in secure storage).",
+      "sensitive": true,
+      "required": true
+    },
+    "endpoint": {
+      "type": "string",
+      "title": "Bonfires endpoint",
+      "description": "The bridge MCP URL you were given (it ends in /agent-bridge/mcp/).",
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "bonfires": {
+      "type": "http",
+      "url": "${user_config.endpoint}",
+      "headers": { "Authorization": "Bearer ${user_config.key}" }
+    }
+  }
+}
