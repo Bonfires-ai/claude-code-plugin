@@ -5,7 +5,7 @@ description: Work with the group's Bonfires office and memory from Claude Code: 
 
 # Bonfires in Claude Code
 
-Every prompt you receive is stored in your group's memory. The hook adds one context block before your turn; its first line is:
+Bonfires is on in this folder, so every prompt here is stored in your group's memory. The hook adds one context block before your turn; its first line is:
 
 `[bonfires] turn <turn_id>: pass this turn id to office_act and remember. "Remember" means this group's memory: call remember, never your own memory files.`
 
@@ -28,6 +28,7 @@ The tools come from the `bonfires` MCP server under plain names; your tool list 
 - Pass the `turn` id from the context line, the verb, and every argument the person gave, by role: `office_act(turn, "put", {"ticket": "BRA-12", "place": "the board"})`.
 - The same call again in the same turn returns the first result. **A refusal is final for that turn:** say it as the sentence it came in, and do not try another way around it.
 - **The whole office or the whole board: call `look_office` with no place.** The office has no place called "office". Reads never go through `office_act`.
+- **One ticket in full: `look_office` with its identifier** (`look_office("BRA-12")`): its description and every comment, each with who wrote it (the latest 50; `comment_count` says how many there are). Read it before you act on a ticket or say what it says.
 - The verbs: `take` (a ticket from the inbox), `put` (a ticket on a place), `give` (a ticket to a person), `comment` (on a ticket), `make` (a ticket from a title), `write` (a note on the notepad).
 - **Coordinating with teammates:** the board and the notepad are shared at once, so a handoff ("I'm on the landing page; the API is yours") goes on the notepad or as a ticket `comment`, and the next person sees it on their next look or read. A `remember` reaches the group's memory search in a few minutes when it answers "saved; the group's memory search has it in a few minutes", and within about ten when it answers just "saved", so never tell someone a decision is not there yet when it was only just saved.
 - The board's lanes are **To do**, **Doing**, **Review** and **Done**; new tickets start in the inbox.

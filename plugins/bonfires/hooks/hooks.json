@@ -1,5 +1,17 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/notice.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [
@@ -10,7 +22,8 @@
             "input": {
               "prompt": "${prompt}",
               "session": "${session_id}",
-              "prompt_id": "${prompt_id}"
+              "prompt_id": "${prompt_id}",
+              "client": "0.2.0"
             },
             "timeout": 12
           }

@@ -1,7 +1,7 @@
 {
   "name": "bonfires",
-  "version": "0.1.0",
-  "description": "Bonfires in Claude Code: every prompt goes to the group's memory; the office board, memory and notepad are tools.",
+  "version": "0.2.0",
+  "description": "Bonfires in Claude Code, on in the folders you choose: the group's memory reads your prompts there, and the office board, memory and notepad are tools.",
   "author": { "name": "Bonfires" },
   "userConfig": {
     "key": {
